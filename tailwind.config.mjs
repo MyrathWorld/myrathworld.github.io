@@ -1,0 +1,63 @@
+import forms from '@tailwindcss/forms';
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./src/**/*.{astro,html,js,ts,md}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#5AF0B3',
+        'on-primary': '#003825',
+        'primary-container': '#34D399',
+        secondary: '#F5BD58',
+        'on-secondary': '#422C00',
+        tertiary: '#FFCCAD',
+        background: '#0E1512',
+        'on-background': '#DDE4DF',
+        surface: '#0E1512',
+        'surface-bright': '#333B37',
+        'surface-container-lowest': '#09100D',
+        'surface-container-low': '#161D1A',
+        'surface-container': '#1A211E',
+        'surface-container-high': '#242C28',
+        'surface-container-highest': '#2F3633',
+        'on-surface': '#DDE4DF',
+        'surface-variant': '#3C4A42',
+        'on-surface-variant': '#BBCAC0',
+        outline: '#85948B',
+        'outline-variant': '#3C4A42',
+      },
+      borderRadius: { sm: '4px', DEFAULT: '8px', md: '12px', lg: '16px', xl: '24px', full: '9999px' },
+      spacing: {
+        'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px',
+        'gutter-xl': '32px', section: '48px', 'page-margin': '20px',
+      },
+      fontFamily: {
+        display: ['"Playfair Display Variable"', '"Playfair Display"', 'Georgia', 'serif'],
+        headline: ['"Playfair Display Variable"', '"Playfair Display"', 'Georgia', 'serif'],
+        title: ['"Raleway Variable"', 'Raleway', 'system-ui', 'sans-serif'],
+        body: ['"Raleway Variable"', 'Raleway', 'system-ui', 'sans-serif'],
+        label: ['"Raleway Variable"', 'Raleway', 'system-ui', 'sans-serif'],
+        mono: ['"Spline Sans Mono"', 'ui-monospace', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '150ms', 'surface-enter': '320ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)' },
+      maxWidth: { content: '72rem' },
+    },
+  },
+  plugins: [forms({ strategy: 'class' })],
+};

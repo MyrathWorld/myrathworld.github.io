@@ -1,44 +1,145 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { books as library } from '../../../data/library';
+
 export async function getStaticPaths() {
   const entries = await getCollection('books', ({ data }) => data.published);
   return entries.map((entry) => ({ params: { book: entry.data.bookId, slug: entry.data.slug }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const all = (await getCollection('books', ({ data }) => data.published && data.bookId === entry.data.bookId)).sort((a,b) => a.data.order-b.data.order);
 const everyChapter = await getCollection('books', ({ data }) => data.published);
-const books = [...new Set(everyChapter.map((item) => item.data.bookId))].map((id) => {
-  const chapters = everyChapter.filter((item) => item.data.bookId === id).sort((a,b)=>a.data.order-b.data.order);
-  return { id, title:chapters[0].data.bookTitle, label:chapters[0].data.bookLabel, opening:chapters[0].data.slug };
-});
-const index = all.findIndex((item) => item.id === entry.id);
-const previous = index > 0 ? all[index-1] : null;
-const next = index < all.length-1 ? all[index+1] : null;
-const previousLink = previous ? { href: `/leitura/${previous.data.bookId}/${previous.data.slug}/`, title: previous.data.title } : null;
-const nextLink = next ? { href: `/leitura/${next.data.bookId}/${next.data.slug}/`, title: next.data.title } : null;
+const all = everyChapter.filter((c) => c.data.bookId === entry.data.bookId).sort((a, b) => a.data.order - b.data.order);
+const books = [...new Set(everyChapter.map((c) => c.data.bookId))].map((id) => {
+  const chapters = everyChapter.filter((c) => c.data.bookId === id).sort((a, b) => a.data.order - b.data.order);
+  return { id, title: chapters[0].data.bookTitle, label: chapters[0].data.bookLabel, opening: chapters[0].data.slug };
+}).sort((a, b) => (a.id === 'bosque' ? -1 : b.id === 'bosque' ? 1 : 0));
+const index = all.findIndex((c) => c.id === entry.id);
+const previous = index > 0 ? all[index - 1] : null;
+const next = index < all.length - 1 ? all[index + 1] : null;
+const href = (c: typeof entry) => `/leitura/${c.data.bookId}/${c.data.slug}/`;
 const { Content } = await render(entry);
-const description = entry.body.replace(/[#*_>—◆]/g,'').replace(/\s+/g,' ').trim().slice(0,160);
-const canonical = new URL(`/leitura/${entry.data.bookId}/${entry.data.slug}/`, Astro.site);
+const description = (entry.body ?? '').replace(/[#*_>—◆]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+const cover = library.find((b) => b.id === entry.data.bookId)?.cover;
+const path = href(entry);
 ---
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{entry.data.label}: {entry.data.title} — Myrath</title>
-  <meta name="description" content={description}><link rel="canonical" href={canonical}>
-  <meta property="og:type" content="article"><meta property="og:title" content={`${entry.data.title} — Myrath`}>
-  <meta property="og:description" content={description}><meta property="og:url" content={canonical}>
-  <link rel="stylesheet" href="/leitura/reader.css"><meta name="theme-color" content="#081713">
-  <link rel="icon" href="/assets/favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-</head>
-<body data-book={entry.data.bookId} data-chapter={entry.data.slug} data-index={index} data-total={all.length} data-reader-href={`/leitura/${entry.data.bookId}/${entry.data.slug}/`}>
-<a class="skip-reader" href="#chapter-body">Pular para o capítulo</a>
-<header class="reader-top"><a class="back" href="/#capitulos">← Voltar ao blog</a><a class="wordmark" href="/"><b>MYRATH</b><small>Contos dos Guardiões</small></a><div class="reader-tools"><button id="decrease" aria-label="Diminuir fonte">A−</button><button id="increase" aria-label="Aumentar fonte">A+</button><button id="theme" aria-label="Ativar tema escuro" aria-pressed="false">◐</button></div></header>
-<div class="progress" aria-hidden="true"><span id="progress"></span></div>
-<main class="reader-shell">
-<aside id="reader-index"><button class="index-toggle" id="index-toggle" aria-controls="index-content" aria-expanded="false">Índice e biblioteca <span>＋</span></button><div class="index-content" id="index-content"><p class="aside-label">BIBLIOTECA</p><nav id="book-nav">{books.map((book)=><a href={`/leitura/${book.id}/${book.opening}/`} class={book.id===entry.data.bookId?'active':''}><small>{book.label}</small><b>{book.title}</b></a>)}</nav><label for="chapter-select">Capítulo</label><select id="chapter-select">{all.map((chapter)=><option value={`/leitura/${chapter.data.bookId}/${chapter.data.slug}/`} data-key={`${chapter.data.bookId}/${chapter.data.slug}`} selected={chapter.id===entry.id}>{chapter.data.label} — {chapter.data.title}</option>)}</select><p class="book-progress" id="book-progress">0% do livro</p><div class="reader-search"><label for="chapter-search">Buscar neste capítulo</label><div><input id="chapter-search" type="search" placeholder="Palavra ou frase"><button id="search-button">Buscar</button></div><p id="search-result" role="status" aria-live="polite"></p></div><p class="storage-note">Seu progresso fica salvo somente neste dispositivo.</p><a class="pdf-link" target="_blank" rel="noopener" href={`/biblioteca/${entry.data.pdf}`}>Abrir PDF ↗</a></div></aside>
-<article id="reading"><div class="chapter-head"><p id="book-kicker">{entry.data.bookTitle}</p><h1>{entry.data.title}</h1><div class="chapter-meta"><span>{entry.data.label}</span><span>{entry.data.minutes} min de leitura</span><span>Capítulo {index+1} de {all.length}</span><span id="completion-status"></span></div><div class="reader-actions" id="reader-actions"><button id="complete-chapter">Marcar como concluído</button><button id="reset-progress">Reiniciar progresso</button><button id="share-chapter">Compartilhar</button><span id="action-status" role="status" aria-live="polite"></span></div></div><div id="chapter-body" class="chapter-body"><Content /></div><nav class="chapter-nav" aria-label="Navegação entre capítulos">{previousLink?<a href={previousLink?.href ?? "#"}>← <span>{previousLink?.title ?? ""}</span></a>:<span></span>}{nextLink?<a href={nextLink?.href ?? "#"}><span>{nextLink?.title ?? ""}</span> →</a>:<span></span>}</nav></article>
-</main>
-<footer><p>Myrath continua respirando.</p><a href="/">Retornar ao início</a></footer>
-<script is:inline src="/leitura/chapter.js"></script>
-</body></html>
+<Base title={`${entry.data.label}: ${entry.data.title} — Myrath`} description={description} path={path} ogType="article" image={cover?.src} cine="reader" current="leitura" header={false} footer={false}>
+  <div class="fixed top-0 inset-x-0 z-50 h-0.5 pointer-events-none" aria-hidden="true"><div id="progress" class="h-full bg-primary origin-left shadow-[0_0_12px_rgba(90,240,179,.7)]" style="transform:scaleX(0)"></div></div>
+
+  <header class="sticky top-0 z-40 bg-surface-container-lowest/85 backdrop-blur-md border-b border-outline-variant/80">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="/#capitulos" class="btn-ghost !px-3 !py-1.5 shrink-0" aria-label="Voltar para Myrath"><Icon name="arrowLeft" size={18} /><span class="hidden sm:inline">Início</span></a>
+      <div class="min-w-0 text-center flex flex-col">
+        <span class="eyebrow text-secondary truncate">{entry.data.bookTitle}</span>
+        <span class="font-title text-title-md text-on-surface truncate">{entry.data.label}</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="decrease" type="button" aria-label="Diminuir fonte" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant inline-flex items-center justify-center hover:border-primary/50"><Icon name="minus" size={16} /></button>
+        <button id="increase" type="button" aria-label="Aumentar fonte" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant inline-flex items-center justify-center hover:border-primary/50"><Icon name="textSize" size={18} /></button>
+        <button id="theme" type="button" aria-label="Ativar tema papel" aria-pressed="false" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant inline-flex items-center justify-center hover:border-primary/50"><Icon name="contrast" size={18} /></button>
+        <button id="index-toggle" type="button" aria-label="Abrir índice e biblioteca" aria-controls="reader-index" aria-expanded="false" class="w-9 h-9 rounded-full bg-primary text-on-primary inline-flex items-center justify-center"><Icon name="list" size={18} /></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="flex-1 w-full max-w-3xl mx-auto px-4 py-6 md:py-10 flex flex-col gap-5 relative z-[3]">
+    <nav aria-label="Livros" class="scroll-x flex gap-1 p-1 rounded-full bg-surface-container/90 border border-outline-variant overflow-x-auto">
+      {books.map((b) => (
+        <a href={`/leitura/${b.id}/${b.opening}/`} aria-current={b.id === entry.data.bookId ? 'page' : undefined} class:list={['shrink-0 px-4 py-1.5 rounded-full font-label text-label-sm uppercase transition-colors', b.id === entry.data.bookId ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:text-on-surface']}>{b.title.split(' — ')[0]}</a>
+      ))}
+    </nav>
+
+    <section class="card p-4 flex items-center gap-4">
+      {cover && <img src={cover.src} alt="" width="96" height="64" class="w-20 h-14 md:w-24 md:h-16 rounded object-cover border border-outline-variant shrink-0" style={cover.position ? `object-position:${cover.position}` : undefined} />}
+      <div class="min-w-0 flex-1 flex flex-col gap-1">
+        <span class="font-label text-label-sm uppercase"><span class="text-secondary">{entry.data.label}</span> <span class="text-outline">·</span> <span class="text-primary">{entry.data.minutes} min</span> <span class="text-outline">· {index + 1} de {all.length}</span> <span id="completion-status" class="text-primary"></span></span>
+        <h1 class="font-display text-headline-md md:text-headline-lg text-on-surface">{entry.data.title}</h1>
+      </div>
+      <a href={`/biblioteca/${entry.data.pdf}`} target="_blank" rel="noopener" class="btn-ghost !px-3 !py-1.5 shrink-0 hidden sm:inline-flex"><Icon name="pdf" size={16} /> PDF</a>
+    </section>
+
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+      <label for="chapter-select" class="eyebrow text-on-surface-variant shrink-0">Capítulo</label>
+      <select id="chapter-select" class="form-select flex-1 rounded-full bg-surface-container border border-outline-variant text-on-surface font-body text-body-md py-2 pl-4 pr-10 focus:border-primary focus:ring-primary">
+        {all.map((c) => <option value={href(c)} data-key={`${c.data.bookId}/${c.data.slug}`} selected={c.id === entry.id}>{c.data.label} — {c.data.title}</option>)}
+      </select>
+    </div>
+
+    <article id="book-stage" class="rounded-lg bg-surface-container/95 border border-outline-variant p-5 sm:p-8 md:p-12">
+      <div class="flex items-center justify-between gap-3 pb-5 mb-7 border-b border-outline-variant">
+        <span class="font-label text-label-sm uppercase text-on-surface-variant">{entry.data.bookLabel}</span>
+        <span id="book-progress" class="font-label text-label-sm uppercase text-outline tabular-nums">0% do livro</span>
+      </div>
+      <div id="chapter-body" class="chapter-prose chapter-enter font-body">
+        <Content />
+      </div>
+      <div class="mt-10 pt-6 border-t border-outline-variant flex flex-wrap items-center gap-2" id="reader-actions">
+        <button id="complete-chapter" type="button" class="btn-ghost !py-2"><Icon name="check" size={16} /><span>Marcar como concluído</span></button>
+        <button id="share-chapter" type="button" class="btn-ghost !py-2"><Icon name="share" size={16} /> Compartilhar</button>
+        <button id="reset-progress" type="button" class="btn-ghost !py-2"><Icon name="reset" size={16} /> Reiniciar progresso</button>
+        <span id="action-status" role="status" aria-live="polite" class="font-label text-label-sm text-primary"></span>
+      </div>
+    </article>
+
+    <nav class="grid grid-cols-2 gap-3" aria-label="Navegação entre capítulos">
+      {previous ? (
+        <a href={href(previous)} data-hover class="card p-4 flex flex-col gap-1 hover:bg-surface-container-high/70"><span class="font-label text-label-sm uppercase text-outline inline-flex items-center gap-1"><Icon name="arrowLeft" size={14} /> Anterior</span><span class="font-title text-title-md text-on-surface">{previous.data.title}</span></a>
+      ) : <span></span>}
+      {next ? (
+        <a href={href(next)} data-hover class="card p-4 flex flex-col gap-1 items-end text-right border-primary/40 hover:bg-surface-container-high/70"><span class="font-label text-label-sm uppercase text-primary inline-flex items-center gap-1">Próximo <Icon name="arrowRight" size={14} /></span><span class="font-title text-title-md text-on-surface">{next.data.title}</span></a>
+      ) : (
+        <a href="/#obras" data-hover class="card p-4 flex flex-col gap-1 items-end text-right hover:bg-surface-container-high/70"><span class="font-label text-label-sm uppercase text-secondary">Fim do livro</span><span class="font-title text-title-md text-on-surface">Voltar à biblioteca</span></a>
+      )}
+    </nav>
+
+    <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-8 font-label text-label-sm uppercase">
+      <a href="/#obras" class="text-on-surface-variant hover:text-primary">← Biblioteca</a>
+      <span class="text-outline normal-case tracking-normal">Myrath continua respirando.</span>
+      <a href="/mapa/" class="text-primary hover:underline underline-offset-4">Mapa do mundo →</a>
+    </footer>
+  </main>
+
+  <!-- Índice / biblioteca (gaveta) -->
+  <div id="index-backdrop" hidden class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"></div>
+  <aside id="reader-index" aria-label="Índice e biblioteca" class="reader-drawer fixed top-0 right-0 bottom-0 z-[61] w-full max-w-sm bg-surface-container-low border-l border-outline-variant translate-x-full invisible flex flex-col">
+    <div class="flex items-center justify-between gap-3 p-4 border-b border-outline-variant">
+      <span class="eyebrow text-secondary">Índice e biblioteca</span>
+      <button id="index-close" type="button" aria-label="Fechar índice" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant inline-flex items-center justify-center"><Icon name="close" size={18} /></button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <p class="eyebrow text-outline">Biblioteca</p>
+        {books.map((b) => (
+          <a href={`/leitura/${b.id}/${b.opening}/`} class:list={['card p-3 flex flex-col hover:border-primary/50', b.id === entry.data.bookId && '!border-primary/60']}>
+            <small class="font-label text-label-sm uppercase text-secondary">{b.label}</small>
+            <b class="font-title text-title-md text-on-surface">{b.title}</b>
+          </a>
+        ))}
+      </div>
+      <div class="flex flex-col gap-2">
+        <p class="eyebrow text-outline">Capítulos</p>
+        <ol class="flex flex-col gap-1">
+          {all.map((c) => (
+            <li><a href={href(c)} data-index-key={`${c.data.bookId}/${c.data.slug}`} aria-current={c.id === entry.id ? 'page' : undefined} class:list={['flex items-center justify-between gap-3 px-3 py-2 rounded font-body text-body-md hover:bg-surface-container-high', c.id === entry.id ? 'bg-surface-container-high text-primary' : 'text-on-surface-variant']}><span><span class="font-label text-label-sm uppercase text-outline block">{c.data.label}</span>{c.data.title}</span><span data-done hidden class="text-primary"><Icon name="check" size={16} /></span></a></li>
+          ))}
+        </ol>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="chapter-search" class="eyebrow text-outline">Buscar neste capítulo</label>
+        <div class="flex gap-2">
+          <input id="chapter-search" type="search" placeholder="Palavra ou frase" class="form-input flex-1 min-w-0 rounded-full bg-surface-container border border-outline-variant text-on-surface py-2 px-4 focus:border-primary focus:ring-primary" />
+          <button id="search-button" type="button" class="btn-primary !py-2"><Icon name="search" size={16} /><span class="sr-only">Buscar</span></button>
+        </div>
+        <p id="search-result" role="status" aria-live="polite" class="font-label text-label-sm text-on-surface-variant"></p>
+      </div>
+      <a href={`/biblioteca/${entry.data.pdf}`} target="_blank" rel="noopener" class="btn-ghost"><Icon name="pdf" size={16} /> Abrir o livro em PDF</a>
+      <p class="font-body text-body-md text-outline">Seu progresso fica salvo somente neste dispositivo.</p>
+    </div>
+  </aside>
+
+  <div hidden id="reader-data" data-book={entry.data.bookId} data-chapter={entry.data.slug} data-index={index} data-total={all.length} data-href={path}></div>
+  <script>
+    import '../../../scripts/reader';
+  </script>
+</Base>

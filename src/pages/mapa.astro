@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ArtSoon from '../components/ArtSoon.astro';
+import { regions } from '../data/regions';
+const first = regions[0];
+---
+<Base title="Mapa de Myrath — O mundo dos Guardiões" description="Gire o globo de Myrath e descubra onde acontecem as histórias: a Grande Árvore, o Bosque do Adeus, Asterion, a Montanha de Rhazkar e mais." path="/mapa/" cine="map" current="mapa">
+  <main id="conteudo" class="flex-1">
+    <section class="shell pt-10 md:pt-14 pb-6 flex flex-col gap-3" data-rise>
+      <span class="chip self-start text-primary"><Icon name="globe" size={14} /> Mapa interativo de Myrath</span>
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg">O mundo em órbita</h1>
+      <p class="font-body text-body-lg text-on-surface-variant max-w-2xl">Gire o globo ou toque em um marco para viajar até a região e encontrar os capítulos que acontecem ali.</p>
+      <p class="font-label text-label-sm text-outline uppercase">Geografia ilustrativa · posições e relevo ainda serão definidos pelo autor</p>
+    </section>
+
+    <section class="shell pb-6">
+      <div class="card p-4 md:p-6 flex flex-col gap-4 bg-surface-container-lowest/80" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="font-label text-label-sm text-outline uppercase">Arraste · role para aproximar · toque nos marcos</span>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant">
+              <button id="zoom-out-btn" type="button" aria-label="Afastar" class="w-9 h-9 inline-flex items-center justify-center hover:text-primary"><Icon name="minus" size={16} /></button>
+              <span id="zoom-label" class="font-label text-label-sm tabular-nums w-10 text-center">1.0×</span>
+              <button id="zoom-in-btn" type="button" aria-label="Aproximar" class="w-9 h-9 inline-flex items-center justify-center hover:text-primary"><Icon name="plus" size={16} /></button>
+            </div>
+            <button id="toggle-spin-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 px-3 h-9 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm hover:border-primary/50"><Icon name="orbit" size={16} class="text-primary" /><span id="spin-label">Órbita ativa</span></button>
+          </div>
+        </div>
+
+        <div id="globe-wrap" class="cine-globe-wrap globe-loading relative mx-auto w-full max-w-[560px] aspect-square">
+          <canvas id="myrath-globe" class="relative w-full h-full" aria-label="Globo de Myrath. Use os botões de regiões abaixo para navegar pelo teclado." role="img"></canvas>
+          <div id="globe-pins" class="absolute inset-0 pointer-events-none"></div>
+          <p id="globe-loading-msg" class="absolute inset-0 flex items-center justify-center font-label text-label-sm uppercase text-outline pointer-events-none">Formando o mundo…</p>
+        </div>
+
+        <div role="group" aria-label="Camada do globo" class="self-center inline-flex p-1 rounded-full bg-surface-container border border-outline-variant gap-1">
+          <button type="button" data-globe-layer="natural" aria-pressed="true" class="globe-layer-btn px-3.5 py-1.5 rounded-full font-label text-label-sm uppercase">Relevo</button>
+          <button type="button" data-globe-layer="nythra" aria-pressed="false" class="globe-layer-btn px-3.5 py-1.5 rounded-full font-label text-label-sm uppercase">Fluxo de Nythra</button>
+        </div>
+
+        <div class="scroll-x flex md:flex-wrap md:justify-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Regiões">
+          {regions.map((r) => (
+            <button type="button" data-region-pill={r.key} class="shrink-0 px-3 py-1.5 rounded-full font-label text-label-sm border transition-colors">{r.name}</button>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-x-5 gap-y-1.5 pt-3 border-t border-outline-variant font-label text-label-sm text-on-surface-variant">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary"></span>Fluxo de Nythra</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span>Condensação guardada</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#FF8C52]"></span>Alta Nythra sem Guardião</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell pb-16 md:pb-24">
+      <article id="region-inspector" class="card overflow-hidden" data-reveal aria-live="polite">
+        <div class="relative h-56 md:h-80 overflow-hidden">
+          <ArtSoon class="absolute inset-0" label="Arte da região em breve" />
+          <img id="region-banner-img" src={first.image} alt={first.title} loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent pointer-events-none"></div>
+        </div>
+        <div class="p-5 md:p-8 flex flex-col gap-4 -mt-10 relative">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span id="region-tag" class="eyebrow text-primary">{first.tag}</span>
+              <h2 id="region-title" class="font-display text-headline-lg-mobile md:text-headline-lg">{first.title}</h2>
+            </div>
+            <span id="region-guardian" class="chip text-secondary">{first.guardian}</span>
+          </div>
+          <p id="region-desc" class="font-body text-body-lg text-on-surface-variant max-w-3xl">{first.desc}</p>
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-outline-variant">
+            <span class="eyebrow text-secondary">Histórias nesta região</span>
+          </div>
+          <div id="region-stories" class="grid sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    import '../scripts/globe';
+  </script>
+</Base>

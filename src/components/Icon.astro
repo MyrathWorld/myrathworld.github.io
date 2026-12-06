@@ -1,0 +1,7 @@
+---
+// Ícones em SVG inline (substituem a fonte Material Symbols do protótipo: zero requisições extras).
+import { icons, type IconName } from '../data/icons';
+interface Props { name: IconName; class?: string; size?: number; }
+const { name, class: cls = '', size = 20 } = Astro.props;
+---
+<svg class={`shrink-0 ${cls}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[name]} />

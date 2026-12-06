@@ -1,0 +1,17 @@
+---
+// Placeholder discreto para arte oficial que ainda não existe.
+interface Props { title?: string; class?: string; label?: string; }
+const { title, class: cls = '', label = 'Arte em breve' } = Astro.props;
+---
+<div class={`art-soon ${cls}`} role="img" aria-label={title ? `${title} — arte em breve` : 'Arte em breve'}>
+  <div class="art-soon__inner">
+    <svg class="art-soon__sigil" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="24" stroke="#5AF0B3" stroke-opacity=".45" stroke-width="1"/>
+      <path d="M32 9c7 9 7 37 0 46-7-9-7-37 0-46Z" stroke="#F5BD58" stroke-opacity=".7" stroke-width="1.1"/>
+      <path d="M10 32c8-5 36-5 44 0-8 5-36 5-44 0Z" stroke="#5AF0B3" stroke-opacity=".45" stroke-width="1"/>
+      <circle cx="32" cy="32" r="2.2" fill="#5AF0B3" fill-opacity=".8"/>
+    </svg>
+    {title && <span class="art-soon__title">{title}</span>}
+    <span class="art-soon__label">{label}</span>
+  </div>
+</div>

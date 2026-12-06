@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  ogType?: 'website' | 'article';
+  cine?: 'site' | 'reader' | 'map';
+  current?: 'home' | 'mapa' | 'leitura';
+  header?: boolean;
+  footer?: boolean;
+}
+const { title, description, path, image = '/assets/hero-bosque-grande-arvore.webp', ogType = 'website', cine = 'site', current = 'home', header = true, footer = true } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#0E1512" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/favicon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <slot name="head" />
+</head>
+<body data-cine={cine}>
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] btn-primary">Pular para o conteúdo</a>
+  <div class="site-root min-h-screen flex flex-col">
+    {header && <SiteHeader current={current} />}
+    <slot />
+    {footer && (
+      <footer class="mt-auto border-t border-outline-variant bg-surface-container-lowest/80">
+        <div class="shell py-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-2">
+            <a href="/" class="font-display text-headline-md text-on-surface">Myrath</a>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md">Uma obra de fantasia sobre vida, morte, memória e escolha.</p>
+          </div>
+          <div class="flex flex-col md:items-end gap-1.5">
+            <span class="eyebrow text-primary">Myrath continua respirando</span>
+            <span class="font-body text-body-md text-on-surface-variant">Feedback: <a class="text-on-surface hover:text-primary underline-offset-4 hover:underline" href="mailto:myrathworld.oficial@gmail.com">myrathworld.oficial@gmail.com</a></span>
+            <small class="font-label text-label-sm text-outline uppercase">Projeto Myrath · Edição do autor</small>
+          </div>
+        </div>
+      </footer>
+    )}
+  </div>
+  <script>
+    import '../scripts/cinematic';
+    import '../scripts/shell';
+  </script>
+</body>
+</html>
