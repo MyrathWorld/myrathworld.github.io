@@ -24,9 +24,9 @@ jobs:
       - name: Baixar site
         uses: actions/checkout@v4
       - name: Preparar arquivos
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
       - name: Publicar no GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
