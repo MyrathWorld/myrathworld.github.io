@@ -15,20 +15,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Baixar projeto
-        uses: actions/checkout@v4
-      - name: Compilar e preparar site
-        uses: withastro/action@v5
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Baixar site
+        uses: actions/checkout@v4
+      - name: Preparar arquivos
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
       - name: Publicar no GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4

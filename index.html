@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-x9TKRNcjIIzMb38Bn4MIUsl+ymIJZq5uZ7sYzimibys='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Myrath · Contos dos Guardiões</title>
+<meta name="description" content="Leia os Contos dos Guardiões, de Ramon Gonçalves. Explore o Atlas 3D e descubra as histórias, os lugares e os personagens de Myrath.">
+<meta name="author" content="Ramon Gonçalves">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Myrath"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Myrath · Contos dos Guardiões"><meta property="og:description" content="Leia os Contos dos Guardiões, de Ramon Gonçalves. Explore o Atlas 3D e descubra as histórias, os lugares e os personagens de Myrath."><meta property="og:url" content="https://myrathworld.github.io/">
+<meta property="og:image" content="https://myrathworld.github.io/og/myrath.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Myrath · Contos dos Guardiões">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Myrath · Contos dos Guardiões"><meta name="twitter:description" content="Leia os Contos dos Guardiões, de Ramon Gonçalves. Explore o Atlas 3D e descubra as histórias, os lugares e os personagens de Myrath."><meta name="twitter:image" content="https://myrathworld.github.io/og/myrath.jpg">
+<meta name="theme-color" content="#071413">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/myrath-192.png">
+<script>
+(()=>{
+ let image='gaia.webp';
+ try{
+  if(matchMedia('(max-width:760px), (max-width:960px) and (max-height:510px)').matches){
+   const total={gaia:70,korvus:102,zerakhan:300,aelar:244,rhazkar:128};
+   const saved=JSON.parse(localStorage.getItem('myrath:3:reading')||'{}');
+   const latest=Object.keys(total).filter(id=>{
+    const s=saved[id];return s?.p>0&&(s.p<total[id]||s.p===total[id]&&s.end===false)
+   }).sort((a,b)=>saved[b].time-saved[a].time)[0];
+   if(latest&&latest!=='gaia')image=latest+'-wide.webp'
+  }
+ }catch{}
+ const l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/arte/'+image;document.head.append(l)
+})();
+</script>
+<script defer src="/js/inicio.js"></script>
+<link rel="stylesheet" href="/myrath.css">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Myrath", "url": "https://myrathworld.github.io/", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Ramon Gonçalves"}}</script>
+<script defer src="/js/pwa.js"></script>
+</head>
+<body><a class="skip55" href="#catalog55">Pular para a estante</a><div id="app"><div class="prerender55"><p>Abrindo a biblioteca de Myrath…</p><noscript><p>A biblioteca precisa de JavaScript. Os livros também estão em páginas próprias:</p><ul><li><a href="/livros/gaia/">Gaia</a>: O Coração de Myrath</li><li><a href="/livros/korvus/">Korvus</a>: O Bosque do Adeus</li><li><a href="/livros/zerakhan/">Zerakhan</a>: O Último Morthis</li><li><a href="/livros/aelar/">Aelar e Vorath</a>: O Último Arquimago de Asterion</li><li><a href="/livros/rhazkar/">Rhazkar</a>: Os Irmãos Noctis</li></ul></noscript></div></div>
+<script id="resources" type="application/json">{"/favicon.svg":"/favicon.svg","/arte/vorath-wide.webp":"/arte/vorath-wide.webp","/arte/aelar-wide.webp":"/arte/aelar-wide.webp","/arte/aelar.webp":"/arte/aelar.webp","/arte/gaia.webp":"/arte/gaia.webp","/arte/korvus-wide.webp":"/arte/korvus-wide.webp","/arte/korvus.webp":"/arte/korvus.webp","/arte/rhazkar-wide.webp":"/arte/rhazkar-wide.webp","/arte/rhazkar.webp":"/arte/rhazkar.webp","/arte/zerakhan-wide.webp":"/arte/zerakhan-wide.webp","/arte/zerakhan.webp":"/arte/zerakhan.webp","/livros/aelar.pdf":"/livros/aelar.pdf","/livros/gaia.pdf":"/livros/gaia.pdf","/livros/korvus.pdf":"/livros/korvus.pdf","/livros/rhazkar.pdf":"/livros/rhazkar.pdf","/livros/zerakhan.pdf":"/livros/zerakhan.pdf"}</script>
+
+<dialog id="shelfWait" aria-label="Carregar livro"><p id="waitStatus" role="status"></p><div><button id="waitRetry" class="primary">Tentar novamente</button><button data-close>Voltar</button></div></dialog>
+<nav id="dock5" aria-label="Navegação principal">
+ <button aria-current="page"><i data-ico="home5"></i>Início</button>
+ <button><i data-ico="shelf5"></i>Estante</button>
+ <button aria-label="Atlas 3D"><i data-ico="compass"></i>Atlas</button>
+ <button aria-label="Enciclopédia de Myrath"><i data-ico="book"></i>Enciclopédia</button>
+ <button aria-label="Salvos"><i data-ico="saved5"></i>Salvos</button>
+</nav>
+<section id="player5" hidden aria-label="Miniplayer">
+ <button id="expand5"><img id="miniPic5" alt=""><span><strong id="miniTitle5"></strong><small id="miniClock5"></small></span></button>
+ <button id="toggle5" aria-label="Reproduzir audiolivro"></button>
+ <button id="jump5" aria-label="Avançar 15 segundos"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2l3 3-3 3m2-3a9 9 0 1 0 4.4 5"/><path d="M7.5 12l2-1v5m6.4-5H13v2.1h1.4a1.5 1.5 0 1 1 0 3H13"/></svg></button>
+ <button id="dismiss5" aria-label="Fechar miniplayer" data-ico="x"></button>
+ <span id="line5"></span>
+</section>
+<dialog id="menu5" aria-labelledby="menutitle5">
+ <div class="top5"><h2 id="menutitle5">Minha biblioteca</h2><button aria-label="Fechar menu" data-ico="x"></button></div>
+ <button data-action="guide"><i data-ico="compass"></i>Por onde começar?</button>
+ <button data-action="transfer"><i data-ico="transfer"></i>Levar meu progresso</button>
+ <button data-action="install" id="install5"><i data-ico="phone5"></i>Instalar no celular</button>
+ <p id="note5" role="status" hidden></p><small id="storage5"></small>
+</dialog>
+
+<dialog id="folio" aria-label="Leitura adaptável" data-theme="musgo">
+<div class="fbar">
+ <button data-ico="back" id="fclose" aria-label="Fechar leitura"></button>
+ <button id="findex" aria-label="Sumário"><i data-ico="list"></i><span id="ftitle"></span></button>
+ <button id="focusRead" aria-label="Leitura sem distrações" title="Leitura sem distrações" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M8 10h8M8 14h6"/></svg></button><button data-ico="mark" id="fmark" aria-label="Marcar página"></button><button id="fnotes" aria-label="Anotações e marcadores" data-ico="pen"></button><button id="fset" aria-label="Ajustes de leitura">Aa</button>
+</div>
+<div id="scrollarea" tabindex="0" aria-label="Texto do livro"><div id="leaf"></div></div>
+<div id="fstatus" aria-live="polite"></div>
+<div class="footwrap">
+<button id="return55" hidden></button><div id="rangebar" role="progressbar" aria-valuemin="1"><i></i></div>
+<div class="listenline" hidden id="listenline">
+<button id="rew" aria-label="Trecho anterior" data-ico="rew"></button><button id="playline" data-ico="play" aria-label="Reproduzir"></button><button id="fwd" data-ico="fwd" aria-label="Próximo trecho"></button>
+<div id="mini"><span id="speaker"></span><span id="phrase"></span></div><button id="speed" aria-label="Velocidade de reprodução">1×</button><button id="stopline" aria-label="Fechar áudio" data-ico="x"></button>
+</div>
+<input hidden id="seek" aria-label="Posição do áudio" type="range" step=".01" min="0" max="1" value="0">
+<div class="fbar foot">
+<button id="fprev" aria-label="Capítulo anterior" data-ico="left"></button><button id="position" title="Ir para página"></button>
+<button id="fhear"><i data-ico="headset"></i>Ouvir</button><button id="fmusic" aria-label="Trilha ambiente" data-ico="music"></button><button id="fnext" aria-label="Próximo capítulo" data-ico="right"></button>
+</div></div>
+</dialog>
+<dialog id="drawer" aria-labelledby="dname"><div class="atlasbar"><h2 id="dname"></h2><button class="icon" aria-label="Fechar painel" data-ico="x" data-close></button></div><div id="options"></div></dialog>
+<dialog id="lex" aria-label="Enciclopédia de Myrath"><div class="atlasbar"><div class="smallcaps">Enciclopédia de Myrath</div><button class="icon" data-ico="x" aria-label="Fechar enciclopédia" data-close></button></div>
+<div id="lexroot"><div id="browse"><label class="lexsearch"><i data-ico="search"></i><input id="look" type="search" placeholder="Buscar no universo" aria-label="Buscar no universo"></label><div id="topics"></div><div id="lentries"></div></div><div id="lpage"></div></div>
+</dialog>
+<dialog id="oath" aria-label="Juramento dos Morthis"><button aria-label="Fechar juramento" class="icon" data-close data-ico="x"></button><div></div><small class="smallcaps">Juramento dos Morthis</small><p>Nenhum corpo será abandonado.<br>Nenhuma alma partirá sozinha.</p></dialog>
+<input type="file" id="afile" accept="audio/*,.m4b" hidden>
+<audio id="track" preload="metadata"></audio>
+<section id="relics" class="wrap" aria-label="Lugares de Myrath">
+ <div class="museumTitle"><div><button id="fromGallery">Atlas de Myrath <span>3D</span></button></div>
+ <div class="museumArrows"><button id="beforeMini" aria-label="Ver anteriores" class="round">‹</button><button id="afterMini" aria-label="Ver seguintes" class="round">›</button></div></div>
+ <p id="discoveries"></p><div id="miniatures"></div>
+</section>
+
+<div id="afterShelf" class="wrap">
+<button class="annex"><i data-ico="book"></i><span><small class="eyeline">Histórias, povos e lugares</small><b>Enciclopédia de Myrath</b></span><i data-ico="right"></i></button>
+<div class="sigil"><button id="seal" aria-label="Revelar selo dos Morthis"></button><span id="clue">Selo dos Morthis</span></div></div>
+<dialog id="atlas" aria-label="Atlas de Myrath">
+ <div class="atlasbar"><div class="smallcaps"><svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="16" cy="16" r="12"/><path d="M16 0v6m0 20v6M0 16h6m20 0h6M22 10l-4 8-8 4 4-8z"/></svg>Atlas de Myrath</div>
+ <button id="flux" aria-pressed="false" aria-label="Exibir Nythra"><i></i>Nythra</button>
+ <button class="icon" aria-label="Fechar mapa" data-close>×</button></div>
+ <div class="atlasbody">
+ <div class="world">
+  <div class="mode" role="group" aria-label="Visualização do atlas">
+   <button data-view="0">Globo</button><button data-view="1">Lugar 3D</button>
+  </div>
+  <div id="globe-wrap"><canvas id="myrath-globe" tabindex="0" aria-label="Globo interativo de Myrath" aria-describedby="mapHint"></canvas>
+   <div id="globe-pins"></div>
+   <button id="restoreAngle" type="button" hidden aria-label="Restaurar ângulo e zoom" title="Restaurar ângulo e zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 8"/></svg></button>
+  </div>
+  <div class="orbitcontrols">
+    <button id="toggle-spin-btn"><i></i><span id="spin-label">Girar</span></button>
+    <button id="zoom-out-btn" aria-label="Afastar">−</button><span id="zoom-label">1,0×</span><button id="zoom-in-btn" aria-label="Aproximar">+</button>
+    <button id="homeglobe" title="Voltar ao globo" aria-label="Voltar ao globo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+  </div>
+  <p id="mapHint" class="mapHint"></p>
+ </div>
+ <div class="where">
+  <div class="whereart"><img id="region-banner-img" alt=""><span id="region-tag"></span></div>
+  <div class="region">
+   <div class="switchPlace"><button aria-label="Região anterior" class="round" id="prevreg">‹</button><select id="place" aria-label="Escolher região"></select><button aria-label="Próxima região" class="round" id="nextreg">›</button></div>
+   <h2 id="region-title" aria-live="polite"></h2>
+   <button id="region-guardian"></button><p id="region-desc"></p>
+   <div class="smallcaps" id="storyLabel">Leituras da região</div><div id="region-stories"></div>
+   <small>Interpretação artística · Geografia provisória</small>
+  </div>
+ </div>
+ </div>
+</dialog>
+<dialog id="chapters" aria-label="Sumário do livro"><div class="tocTop"><div class="atlasbar"><div class="smallcaps">Sumário<span id="caption55"></span></div><button aria-label="Fechar sumário" class="icon" data-close>×</button></div><div id="modes55" role="group" aria-label="Onde buscar" hidden><button id="modeCh55" aria-pressed="true">Capítulos</button><button id="modeText55" aria-pressed="false"><i data-ico="search"></i>Buscar no texto</button></div><input autocomplete="off" maxlength="110" enterkeyhint="search" id="tocFilter" type="search" aria-label="Filtrar capítulos" placeholder="Buscar capítulo ou página"></div><div id="hits55" role="status"></div><div id="found55"></div><p id="tocEmpty" hidden>Nenhum capítulo encontrado.</p><div id="entries"></div></dialog>
+<script defer src="/js/mundo.js"></script><script defer src="/js/biblioteca.js"></script>
+<script defer src="/js/nythra.js"></script>
+<script defer src="/js/toques.js"></script>
+
+</body></html>
