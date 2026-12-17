@@ -2,10 +2,10 @@
    Instala só o essencial (páginas, código, fontes e textos dos livros).
    PDFs, artes e o leitor de PDF entram no aparelho quando alguém abre. */
 const BASE='';           /* '' num domínio próprio, '/nome-do-repo' no GitHub Pages */
-const VERSION='myrath-8fb5dbe753b7';
+const VERSION='myrath-3c7b961ccb8f';
 const DATA='myrath-dados';
-const CORE=["/", "/offline.html", "/myrath.css", "/manifest.webmanifest", "/favicon.svg", "/icons/myrath-192.png", "/js/inicio.js", "/js/pwa.js", "/js/mundo.js", "/js/biblioteca.js", "/js/nythra.js", "/js/toques.js", "/fontes/gar-bold.woff2", "/fontes/gar-italic.woff2", "/fontes/gar.woff2", "/fontes/inter-bold.woff2", "/fontes/inter.woff2", "/textos/gaia.json", "/textos/korvus.json", "/textos/zerakhan.json", "/textos/aelar.json", "/textos/rhazkar.json"].map(u=>BASE+u);
-const EXTRA=["/arte/aelar-wide.webp", "/arte/aelar.webp", "/arte/gaia.webp", "/arte/korvus-wide.webp", "/arte/korvus.webp", "/arte/ponte.png", "/arte/rhazkar-wide.webp", "/arte/rhazkar.webp", "/arte/vorath-wide.webp", "/arte/zerakhan-wide.webp", "/arte/zerakhan.webp"].map(u=>BASE+u);  /* artes: guardadas depois, sem atrasar a instalação, e só se o aparelho não estiver em economia de dados */
+const CORE=["/", "/offline.html", "/myrath.css", "/manifest.webmanifest", "/favicon.svg", "/icons/myrath-192.png", "/js/inicio.js", "/js/pwa.js", "/js/mundo.js", "/js/biblioteca.js", "/js/nythra.js", "/js/toques.js", "/fontes/gar-bold.woff2", "/fontes/gar-italic.woff2", "/fontes/gar.woff2", "/fontes/inter-bold.woff2", "/fontes/inter.woff2", "/textos/gaia.json", "/textos/korvus.json", "/textos/zerakhan.json", "/textos/aelar.json", "/textos/rhazkar.json", "/arte/korvus-wide.webp", "/arte/korvus.webp", "/arte/rhazkar.webp"].map(u=>BASE+u);
+const EXTRA=["/arte/aelar-wide.webp", "/arte/aelar.webp", "/arte/gaia.webp", "/arte/ponte.png", "/arte/rhazkar-wide.webp", "/arte/vorath-wide.webp", "/arte/zerakhan-wide.webp", "/arte/zerakhan.webp"].map(u=>BASE+u);  /* artes: guardadas depois, sem atrasar a instalação, e só se o aparelho não estiver em economia de dados */
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(VERSION);
  await c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})));
