@@ -1,11 +1,11 @@
-/* Registra o service worker. Avisa a biblioteca quando os livros já podem ser lidos offline. */
+/* Carrega via defer. Prepara a leitura offline sem esperar imagens e mídia. */
 if('serviceWorker' in navigator&&isSecureContext&&window.top===window.self){
- const ready=()=>window.dispatchEvent(new Event('myrath-ready'));
- window.addEventListener('load',async()=>{
+ const domReady=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+ (async()=>{
   try{
    await navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'});
-   const sw=await navigator.serviceWorker.ready;
-   if(sw.active)ready()
+   await Promise.all([navigator.serviceWorker.ready,domReady]);
+   window.dispatchEvent(new Event('myrath-ready'))
   }catch(error){console.warn('Não foi possível guardar a biblioteca para uso offline.',error)}
- },{once:true})
+ })()
 }
